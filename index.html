@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+<title>Batangas Blood Donation System</title>
+<style>
+body { font-family: Arial; margin:0; background:#f4f4f4; }
+header { background:#b30000; color:white; padding:8px; text-align:center; }
+nav { background:#333; padding:10px; text-align:center; }
+nav button { padding:10px; margin:5px; background:#555; color:white; border:none; }
+nav button:hover { background:#b30000; }
+section { display:none; padding:20px; text-align:center; }
+.active { display:block; }
+input, select { padding:8px; margin:5px; }
+table {
+width:90%; margin:auto;
+border-collapse:collapse;
+background:white;
+}
+th { background:#b30000; color:white; padding:10px; }
+td { padding:10px; border-bottom:1px solid #ddd; }
+.centerCard {
+background:white;
+margin:10px;
+padding:12px;
+border-radius:10px;
+text-align:left;
+white-space:pre-line;
+}
+.dashboardCard {
+display:inline-block;
+background:white;
+padding:15px;
+margin:10px;
+border-radius:10px;
+width:150px;
+}
+#loginPage {
+width:300px;
+margin:100px auto;
+background:white;
+padding:20px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+<div id="loginPage">
+    <h2>Batangas Blood System</h2>
+    <input id="email" type="email" placeholder="Email Address"><br>
+    <input id="password" type="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+    <button onclick="registerAccount()">Sign Up</button> <!-- Bagong Button -->
+    <p id="error" style="color:red;"></p>
+</div>
+
+<div id="mainSystem" style="display:none;">
+<section id="eligibility" class="active">
+<h2>Eligibility Check</h2>
+
+<div style="text-align:left; max-width:500px; margin:auto;">
+<label><input type="checkbox"> Age 16–65</label><br>
+<label><input type="checkbox"> At least 50kg</label><br>
+<label><input type="checkbox"> Healthy</label><br>
+<label><input type="checkbox"> No alcohol 24 hrs</label><br>
+<label><input type="checkbox"> Tattoo >1 year</label><br>
+<label><input type="checkbox"> Well rested</label><br><br>
+
+<b>Must NOT have:</b><br>
+<label><input type="checkbox"> No illness</label><br>
+<label><input type="checkbox"> Not pregnant</label><br>
+<label><input type="checkbox"> No chronic disease</label><br>
+<label><input type="checkbox"> No surgery</label><br>
+</div>
+
+<br>
+<button onclick="proceed()">Proceed</button>
+<p id="eligibilityError" style="color:red;"></p>
+</section> 
+<header>
+<h1>Batangas Blood Donation Network</h1>
+<button onclick="logout()">Logout</button>
+</header>
+<nav id="navBar" style="display:none;">
+<button onclick="show('home')">Home</button>
+<button onclick="show('reminders')">Reminders</button>
+<button onclick="show('register')">Register</button>
+<button onclick="show('donors')">Donors</button>
+<button onclick="show('matcher')">Matcher</button>
+<button onclick="show('request')">Request</button>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('centers')">Centers</button>
+</nav>
+<section id="home">
+<h2>Welcome!</h2>
+<p>This system connects donors and patients across Batangas.</p>
+
+<h3>Help & FAQs</h3>
+<div id="chatBox" style="background:white; padding:10px; border-radius:10px; height:200px; overflow:auto; text-align:left;"></div>
+
+<br>
+
+<button onclick="ask('who can donate')">Who can donate?</button>
+<button onclick="ask('how often')">How often can I donate?</button>
+<button onclick="ask('how to register')">How to register?</button>
+<button onclick="ask('how to request')">How to request blood?</button>
+<button onclick="ask('blood types')">Blood type compatibility</button>
+<button onclick="ask('requirements')">Donation requirements</button>
+<button onclick="ask('after care')">After donation care</button>
+<button onclick="ask('urgent')">What to do in urgent cases?</button>
+
+</section>
+<section id="register">
+<h2>Register Donor</h2>
+<input id="name" placeholder="Enter full name"><br>
+<select id="blood">
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option>
+<option>O+</option><option>O-</option>
+</select><br>
+<select id="location">
+<option value="">All Locations</option>
+<option>Agoncillo</option>
+<option>Alitagtag</option>
+<option>Balayan</option>
+<option>Balete</option>
+<option>Batangas City</option>
+<option>Bauan</option>
+<option>Calaca</option>
+<option>Calatagan</option>
+<option>Cuenca</option>
+<option>Ibaan</option>
+<option>Laurel</option>
+<option>Lemery</option>
+<option>Lian</option>
+<option>Lipa City</option>
+<option>Lobo</option>
+<option>Mabini</option>
+<option>Malvar</option>
+<option>Mataas na Kahoy</option>
+<option>Nasugbu</option>
+<option>Padre Garcia</option>
+<option>Rosario</option>
+<option>San Jose</option>
+<option>San Juan</option>
+<option>San Luis</option>
+<option>San Nicolas</option>
+<option>San Pascual</option>
+<option>Santa Teresita</option>
+<option>Sto. Tomas City</option>
+<option>Taal</option>
+<option>Talisay</option>
+<option>Tanauan City</option>
+<option>Tingloy</option>
+<option>Tuy</option>
+</select>
+<br>
+<select id="barangay">
+<option>Select Barangay</option>
+</select>
+<input id="contact" placeholder="Contact number"><br>
+<button onclick="addDonor()">Register</button>
+</section>
+<section id="donors">
+<h2>Donor List</h2>
+<table id="donorTable"></table>
+</section>
+<section id="matcher">
+<h2>Blood Matcher</h2>
+<select id="matchType">
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option>
+<option>O+</option><option>O-</option>
+</select>
+<select id="matchCity">
+<option value="">All Locations</option>
+<option>Agoncillo</option>
+<option>Alitagtag</option>
+<option>Balayan</option>
+<option>Balete</option>
+<option>Batangas City</option>
+<option>Bauan</option>
+<option>Calaca</option>
+<option>Calatagan</option>
+<option>Cuenca</option>
+<option>Ibaan</option>
+<option>Laurel</option>
+<option>Lemery</option>
+<option>Lian</option>
+<option>Lipa City</option>
+<option>Lobo</option>
+<option>Mabini</option>
+<option>Malvar</option>
+<option>Mataas na Kahoy</option>
+<option>Nasugbu</option>
+<option>Padre Garcia</option>
+<option>Rosario</option>
+<option>San Jose</option>
+<option>San Juan</option>
+<option>San Luis</option>
+<option>San Nicolas</option>
+<option>San Pascual</option>
+<option>Santa Teresita</option>
+<option>Sto. Tomas City</option>
+<option>Taal</option>
+<option>Talisay</option>
+<option>Tanauan City</option>
+<option>Tingloy</option>
+<option>Tuy</option>
+</select>
+<button onclick="match()">Find</button>
+</section>
+<section id="request">
+<h2>Request Blood</h2>
+<input id="patient" placeholder="Patient name"><br>
+<select id="need">
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option>
+<option>O+</option><option>O-</option>
+</select><br>
+<select id="reqLocation">
+<option value="">All Locations</option>
+<option>Agoncillo</option>
+<option>Alitagtag</option>
+<option>Balayan</option>
+<option>Balete</option>
+<option>Batangas City</option>
+<option>Bauan</option>
+<option>Calaca</option>
+<option>Calatagan</option>
+<option>Cuenca</option>
+<option>Ibaan</option>
+<option>Laurel</option>
+<option>Lemery</option>
+<option>Lian</option>
+<option>Lipa City</option>
+<option>Lobo</option>
+<option>Mabini</option>
+<option>Malvar</option>
+<option>Mataas na Kahoy</option>
+<option>Nasugbu</option>
+<option>Padre Garcia</option>
+<option>Rosario</option>
+<option>San Jose</option>
+<option>San Juan</option>
+<option>San Luis</option>
+<option>San Nicolas</option>
+<option>San Pascual</option>
+<option>Santa Teresita</option>
+<option>Sto. Tomas City</option>
+<option>Taal</option>
+<option>Talisay</option>
+<option>Tanauan City</option>
+<option>Tingloy</option>
+<option>Tuy</option>
+</select>
+<select id="urgency">
+<option>Normal</option><option>Urgent</option><option>Critical</option>
+</select><br>
+<button onclick="addRequest()">Submit</button>
+<table id="requestTable"></table>
+</section>
+<section id="reminders">
+<h2>Blood Donation Reminders</h2>
+<p><b>🩸 Pre-Donation Preparations</b><br>
+Sleep adequately.<br>Eat light meal.<br>Drink water.<br>Bring ID.</p>
+<p><b>🕒 Frequency</b><br>Every 3 months</p>
+<p><b>📌 After Care</b><br>Rest and hydrate</p>
+</section>
+<section id="centers">
+<h2>Donation Centers</h2>
+<div class="centerCard">
+Batangas City
+Philippine Red Cross – Batangas Chapter  
+Capitol Site, Batangas City
+☎ 043-723-2444 / 043-723-2445
+Batangas Medical Center (BatMC)  
+Kumintang Ibaba, Batangas City
+☎ 043-740-8300
+Golden Gate General Hospital  
+Pallocan West, Batangas City
+☎ 043-723-2911
+Jesus of Nazareth Hospital  
+Diversion Road, Batangas City
+☎ 043-723-4145
+</div>
+<div class="centerCard">
+Lipa City
+Metro Lipa Medical Center  
+J.P. Laurel Highway, Lipa City
+☎ 043-756-3986
+Mary Mediatrix Medical Center  
+J.P. Laurel Highway, Lipa City
+☎ 043-773-6800
+Lipa Medix Medical Center  
+Ayala Highway, Lipa City
+☎ 043-756-5555
+</div>
+<div class="centerCard">
+Tanauan City
+Daniel O. Mercado Medical Center (DOMMC)  
+Tanauan City
+☎ 043-778-1810
+CP Reyes Hospital  
+Tanauan City
+☎ 043-778-4111
+</div>
+<div class="centerCard">
+Sto. Tomas City
+St. Cabrini Medical Center  
+Maharlika Highway, Sto. Tomas City
+☎ 043-778-4444
+Sto. Tomas Doctors Hospital  
+Sto. Tomas City
+☎ 043-778-2020
+</div>
+<div class="centerCard">
+Nasugbu
+Apacible Memorial District Hospital  
+Nasugbu, Batangas
+☎ 043-416-0350
+Jabez Medical Center  
+Nasugbu, Batangas
+☎ 043-416-0355
+</div>
+<div class="centerCard">
+Lemery
+Lemery Doctors Hospital  
+Lemery, Batangas
+☎ 043-409-2200
+Batangas Provincial Hospital – Lemery Branch  
+Lemery, Batangas
+☎ 043-409-2100
+</div>
+<div class="centerCard">
+Taal
+Taal District Hospital  
+Taal, Batangas
+☎ 043-408-0300
+</div>
+<div class="centerCard">
+San Juan
+San Juan District Hospital  
+San Juan, Batangas
+☎ 043-575-3100
+</div>
+<div class="centerCard">
+San Jose
+San Jose District Hospital  
+San Jose, Batangas
+☎ 043-726-1000
+</div>
+<div class="centerCard">
+Laurel
+Laurel District Hospital  
+Laurel, Batangas
+☎ 043-484-1000
+</div>
+<div class="centerCard">
+Mabini
+Mabini District Hospital  
+Mabini, Batangas
+☎ 043-410-1000
+</div>
+</section>
+<section id="dashboard">
+<h2>Dashboard</h2>
+<div id="dash"></div>
+</section>
+<div id="popup" style="
+display:none;
+position:fixed;
+top:0; left:0;
+width:100%; height:100%;
+background:rgba(0,0,0,0.5);
+">
+<div style="
+background:white;
+width:80%;
+max-width:500px;
+margin:100px auto;
+padding:20px;
+border-radius:10px;
+text-align:left;
+">
+<button onclick="closePopup()" style="float:right;">❌</button>
+<h3 id="popupTitle"></h3>
+<div id="popupContent"></div>
+</div>
+</div>
+</div>
+<script
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyBQdfKGCUbi_6cUr9L1cCJkt_LHCuGTaFA",
+  authDomain: "blood-project-a04a4.firebaseapp.com",
+  projectId: "blood-project-a04a4",
+  storageBucket: "blood-project-a04a4.firebasestorage.app",
+  messagingSenderId: "712204160096",
+  appId: "1:712204160096:web:a2be9622e803505af64705",
+  measurementId: "G-4WYYMS4XHR"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+const db = firebase.firestore();
+
+</script>
+<script>
+let donors=[];
+let requests=[];
+let history = [];
+function autoCheck(age, weight){
+if(age >= 16 && age <= 65 && weight >= 50){
+return "Eligible";
+}else{
+return "Not Eligible";
+}
+}
+function getCompatibleBlood(type){
+let map = {
+"O-": ["O-"],
+"O+": ["O-","O+"],
+"A-": ["O-","A-"],
+"A+": ["O-","O+","A-","A+"],
+"B-": ["O-","B-"],
+"B+": ["O-","O+","B-","B+"],
+"AB-": ["O-","A-","B-","AB-"],
+"AB+": ["O-","O+","A-","A+","B-","B+","AB-","AB+"]
+};
+return map[type];
+}
+// Function para sa paggawa ng bagong account
+function registerAccount() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    firebase.auth().createUserWithEmailAndPassword(email, password)
+    .then((userCredential) => {
+        alert("Account Created! You can now log in.");
+    })
+    .catch((error) => {
+        document.getElementById("error").innerText = error.message;
+    });
+}
+
+function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    
+    firebase.auth().signInWithEmailAndPassword(email, password)
+    .then((userCredential) => {
+        // 1. Itago ang Login
+        document.getElementById("loginPage").style.display = "none";
+        
+        // 2. Ipakita ang Main System
+        document.getElementById("mainSystem").style.display = "block";
+        
+        // 3. Siguraduhin na Eligibility ang unang lilitaw at tago ang Nav
+        show('eligibility'); 
+        document.getElementById("navBar").style.display = "none"; 
+        
+        // Simulan ang data listeners
+        loadDonors();
+        loadRequests();
+    })
+    .catch((error) => {
+        document.getElementById("error").innerText = "Invalid login credentials";
+    });
+}
+
+function logout(){
+    firebase.auth().signOut().then(() => {
+        mainSystem.style.display="none";
+        loginPage.style.display="block";
+    });
+}
+
+function proceed() {
+    let checks = document.querySelectorAll("#eligibility input");
+    let ok = [...checks].every(c => c.checked);
+    
+    if (ok) {
+        // Kapag pasado, ipakita na ang Navigation at pumunta sa Home
+        document.getElementById("navBar").style.display = "block";
+        show('home');
+    } else {
+        document.getElementById("eligibilityError").innerText = "Complete all requirements";
+    }
+}
+
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+updateDashboard();
+displayDonors();
+displayRequests();
+}
+function addDonor() {
+    const currentUser = firebase.auth().currentUser; // Kunin ang user na naka-login
+
+    if (!currentUser) {
+        alert("Please login first");
+        return;
+    }
+
+    let n = document.getElementById("name").value;
+    let b = document.getElementById("blood").value;
+    let city = document.getElementById("location").value;
+    let brgy = document.getElementById("barangay").value;
+    let c = document.getElementById("contact").value;
+    let l = brgy + ", " + city;
+
+    if (!n || !c) {
+        alert("Fill all fields");
+        return;
+    }
+   
+    db.collection("donors").add({
+        name: n,
+        blood: b,
+        location: l,
+        status: "Available",
+        contact: c,
+        donated: false,
+        createdBy: currentUser.uid 
+    }).then(() => {
+        show('donors'); 
+    });
+  
+    document.getElementById("name").value = "";
+    document.getElementById("contact").value = "";
+}
+
+
+function displayDonors() {
+    const currentUser = firebase.auth().currentUser; // Kunin ang user
+
+    if (donors.length === 0) {
+        donorTable.innerHTML = "<tr><td>No donors yet</td></tr>";
+        return;
+    }
+
+    let html = "<tr><th>Name</th><th>Blood</th><th>Location</th><th>Status</th><th>Action</th></tr>"; 
+    donors.forEach((d) => {
+        if (d.donated) return;
+       
+        let deleteBtn = "";
+        if (currentUser && d.createdBy === currentUser.uid) {
+            deleteBtn = `<button onclick="deleteDonor('${d.id}')">❌</button>`;
+        } else {
+            deleteBtn = `<span style="color:gray; font-size:12px;">View Only</span>`;
+        }
+
+        html += `<tr>
+            <td>${d.name}</td>
+            <td>${d.blood}</td>
+            <td>${d.location}</td>
+            <td>${d.status}</td>
+            <td>${deleteBtn}</td> 
+        </tr>`;
+    });
+    donorTable.innerHTML = html;
+}
+
+function match(){
+let type=matchType.value;
+let city=matchCity.value;
+let res=donors.filter(d =>
+(d.blood===type) &&
+(city==="" || d.location.includes(city)) &&
+d.status==="Available"
+);
+if(res.length === 0){
+
+let compatible = getCompatibleBlood(type);
+
+let alt = donors.filter(d =>
+compatible.includes(d.blood) &&
+(city==="" || d.location.includes(city)) &&
+d.status==="Available"
+);
+
+if(alt.length === 0){
+openPopup("No Match Found", "No donors available even if compatible.");
+return;
+}
+
+let html = "<b>No exact match found.</b><br><br>";
+html += "<b>Compatible donors:</b><br><br>";
+
+alt.forEach(d=>{
+html += `
+<b>Name:</b> ${d.name}<br>
+<b>Blood:</b> ${d.blood}<br>
+<b>Location:</b> ${d.location}<br>
+<b>Contact:</b> ${d.contact}<br>
+<hr>
+`;
+});
+
+openPopup("Compatible Donors", html);
+return;
+}
+let html = "";
+res.forEach(d=>{
+html += `
+<b>Name:</b> ${d.name}<br>
+<b>Blood:</b> ${d.blood}<br>
+<b>Location:</b> ${d.location}<br>
+<b>Contact:</b> ${d.contact}<br>
+<hr>
+`;
+});
+openPopup("Matched Donors", html);
+history.unshift({
+blood: type,
+city: city || "All",
+result: res.length
+});
+if(history.length > 10){
+history.pop();
+}
+displayHistory();
+}
+function addRequest(){
+let p=document.getElementById("patient").value;
+if(!p){ alert("Enter patient name"); return; }
+
+db.collection("requests").add({
+name:p,
+blood:need.value,
+location:reqLocation.value,
+urgency:urgency.value,
+status:"Active"
+}).then(()=>{
+alert("Request saved!");
+
+if(urgency.value === "Critical"){
+alert("⚠ Critical blood request added!");
+}
+
+});
+
+document.getElementById("patient").value="";
+}
+function displayRequests(){
+let table = document.getElementById("requestTable");
+if(requests.length === 0){
+table.innerHTML = "<tr><td>No requests yet</td></tr>";
+return;
+}
+let html = "<tr><th>Patient</th><th>Blood</th><th>Location</th><th>Urgency</th><th>Status</th><th>Action</th></tr>";
+requests.forEach((r, index)=>{
+if(currentFilter === "Active" && r.status === "Canceled") return;
+if(currentFilter === "Canceled" && r.status !== "Canceled") return;
+if(currentFilter === "Critical" && r.urgency !== "Critical") return;
+let color = "";
+if(r.urgency === "Critical") color = "red";
+else if(r.urgency === "Urgent") color = "orange";
+else color = "green";
+html += `<tr>
+<td>${r.name}</td>
+<td>${r.blood}</td>
+<td>${r.location}</td>
+<td style="color:${color}; font-weight:bold;">${r.urgency}</td>
+<td>${r.status || "Active"}</td>
+<td><button onclick="deleteRequest(${index})">❌</button></td>
+</tr>`;
+});
+table.innerHTML = html;
+}
+function updateDashboard(){
+dash.innerHTML=`
+<div class="dashboardCard" onclick="openDonors()">
+${donors.length}<br>Donors
+</div>
+<div class="dashboardCard" onclick="openRequests()">
+${requests.length}<br>Total Requests
+</div>
+<div class="dashboardCard" onclick="filterRequests('Active')">
+${requests.filter(r=>r.status==="Active").length}<br>Active
+</div>
+<div class="dashboardCard" onclick="filterRequests('Canceled')">
+${requests.filter(r=>r.status==="Canceled").length}<br>Canceled
+</div>
+<div class="dashboardCard" onclick="filterCritical()" id="criticalCard">
+${requests.filter(r=>r.urgency==="Critical").length}<br>Critical
+</div>
+`;
+}
+  
+function openDonors(){
+document.getElementById("popup").style.display="block";
+document.getElementById("popupTitle").innerText="Donor Records";
+let available = donors.filter(d => !d.donated);
+let donated = donors.filter(d => d.donated);
+let html = "<h3>Available Donors</h3>";
+if(available.length === 0){
+html += "No available donors<br>";
+}else{
+html += `
+<table border="1" style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+`;
+available.forEach(d=>{
+html += `
+<tr>
+<td>${d.name}</td>
+<td>${d.blood}</td>
+<td>${d.location}</td>
+<td style="color:green; font-weight:bold;">Available</td>
+</tr>
+`;
+});
+html += "</table>";
+}
+html += "<h3>Donated (History)</h3>";
+if(donated.length === 0){
+html += "No donation history";
+}else{
+html += `
+<table border="1" style="width:100%; border-collapse:collapse;">
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+`;
+donated.forEach(d=>{
+html += `
+<tr>
+<td>${d.name}</td>
+<td>${d.blood}</td>
+<td>${d.location}</td>
+<td style="color:gray; font-weight:bold;">Not Available</td>
+</tr>
+`;
+});
+html += "</table>";
+}
+document.getElementById("popupContent").innerHTML = html;
+}
+function openRequests(){
+document.getElementById("popup").style.display="block";
+document.getElementById("popupTitle").innerText="All Requests";
+if(requests.length===0){
+document.getElementById("popupContent").innerHTML="No requests";
+return;
+}
+let html = `
+<table border="1" style="width:100%; border-collapse:collapse;">
+<tr>
+<th>Patient</th>
+<th>Blood</th>
+<th>Location</th>
+<th>Status</th>
+</tr>
+`;
+requests.forEach(r=>{
+html += `
+<tr>
+<td>${r.name}</td>
+<td>${r.blood}</td>
+<td>${r.location}</td>
+<td>${r.status || "Active"}</td>
+</tr>
+`;
+});
+html += "</table>";
+document.getElementById("popupContent").innerHTML=html;
+}
+function openCritical(){
+document.getElementById("popup").style.display="block";
+document.getElementById("popupTitle").innerText="Critical Cases";
+let critical=requests.filter(r=>r.urgency==="Critical");
+if(critical.length===0){
+document.getElementById("popupContent").innerHTML="No critical cases";
+return;
+}
+let html="<ul>";
+critical.forEach(r=>{
+html+=`<li>${r.name} - ${r.blood} (${r.location})</li>`;
+});
+html+="</ul>";
+document.getElementById("popupContent").innerHTML=html;
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+function displayHistory(){
+let table = document.getElementById("historyTable");
+if(history.length === 0){
+table.innerHTML = "<tr><td>No history yet</td></tr>";
+return;
+}
+let html = "<tr><th>Blood</th><th>City</th><th>Matches</th></tr>";
+history.forEach(h=>{
+html += `<tr>
+<td>${h.blood}</td>
+<td>${h.city}</td>
+<td>${h.result}</td>
+</tr>`;
+});
+table.innerHTML = html;
+}
+  
+document.getElementById("location").addEventListener("change", function(){
+let city = this.value;
+let brgy = document.getElementById("barangay");
+let list = [];
+if(city==="Agoncillo"){
+list = [
+"Banyaga",
+"Bilibinwang",
+"Coral na Munti",
+"Guitna",
+"Pansipit",
+"Poblacion",
+"Subic Ibaba",
+"Subic Ilaya",
+"San Jacinto",
+"Sta. Teresa"
+];
+}
+else if(city==="Alitagtag"){
+list = [
+"Balagbag",
+"Concepcion",
+"Concordia",
+"Dalipit East",
+"Dalipit West",
+"Dominador East",
+"Dominador West",
+"Munlawin Norte",
+"Munlawin Sur",
+"Muzon Primero",
+"Muzon Segundo",
+"Pinagkurusan",
+"Ping-As",
+"Poblacion East",
+"Poblacion West",
+"San Jose",
+"San Juan",
+"Santa Cruz",
+"Tadlac"
+];
+}
+else if(city==="Balayan"){
+list = [
+"Baclaran",
+"Barangay 1",
+"Barangay 2",
+"Barangay 3",
+"Barangay 4",
+"Barangay 5",
+"Barangay 6",
+"Barangay 7",
+"Barangay 8",
+"Barangay 9",
+"Barangay 10",
+"Barangay 11",
+"Barangay 12",
+"Calan",
+"Caloocan",
+"Calzada",
+"Canda",
+"Carenahan",
+"Caybunga",
+"Cayponce",
+"Dalig",
+"Dao",
+"Dilao",
+"Duhatan",
+"Durungao",
+"Gimalas",
+"Gumamela",
+"Lagnas",
+"Lanatan",
+"Langgangan",
+"Lucban Pook",
+"Lucban Putol",
+"Magabe",
+"Malalay",
+"Munting Tubig",
+"Navotas",
+"Palikpikan",
+"Patugo",
+"Pooc",
+"Sambat",
+"Sampaga",
+"San Juan",
+"San Piro",
+"Santol",
+"Sucol",
+"Tactac",
+"Taludtod",
+"Tanggoy"
+];
+}
+else if(city==="Balete"){
+list = [
+"Alangilan",
+"Looc",
+"Magapi",
+"Makina",
+"Paligawan",
+"Palsahingin",
+"Sala",
+"Sampaloc",
+"Solis"
+];
+}
+else if(city==="Batangas City"){
+list = [
+"Barangay 1",
+"Barangay 2",
+"Barangay 3",
+"Barangay 4",
+"Barangay 5",
+"Barangay 6",
+"Barangay 7",
+"Barangay 8",
+"Barangay 9",
+"Barangay 10",
+"Barangay 11",
+"Barangay 12",
+"Barangay 13",
+"Barangay 14",
+"Barangay 15",
+"Barangay 16",
+"Barangay 17",
+"Barangay 18",
+"Barangay 19",
+"Barangay 20",
+"Barangay 21",
+"Barangay 22",
+"Barangay 23",
+"Barangay 24",
+"Alangilan",
+"Balagtas",
+"Balete",
+"Banaba Center",
+"Banaba Ibaba",
+"Banaba Kanluran",
+"Banaba Silangan",
+"Bilogo",
+"Bolbok",
+"Bukal",
+"Calicanto",
+"Catandala",
+"Concepcion",
+"Conde Itaas",
+"Conde Labak",
+"Cuta",
+"Dalig",
+"Dela Paz",
+"Dela Paz Pulot Aplaya",
+"Dela Paz Pulot Itaas",
+"Domoclay",
+"Dumantay",
+"Gulod Itaas",
+"Gulod Labak",
+"Haligue Kanluran",
+"Haligue Silangan",
+"Ilihan",
+"Kumba",
+"Kumintang Ibaba",
+"Kumintang Ilaya",
+"Libjo",
+"Liponpon (Isla Verde)",
+"Maapas",
+"Mabacong",
+"Mahabang Dahilig",
+"Mahabang Parang",
+"Mahacot Kanluran",
+"Mahacot Silangan",
+"Malalim",
+"Malibayo",
+"Malitam",
+"Maruclap",
+"Pagkilatan",
+"Paharang Kanluran",
+"Paharang Silangan",
+"Pallocan Kanluran",
+"Pallocan Silangan",
+"Pinamucan",
+"Pinamucan Ibaba",
+"Pinamucan Silangan",
+"Sampaga",
+"San Agapito (Isla Verde)",
+"San Agustin Kanluran (Isla Verde)",
+"San Agustin Silangan (Isla Verde)",
+"San Andres (Isla Verde)",
+"San Antonio (Isla Verde)",
+"San Isidro",
+"San Jose",
+"Sico",
+"San Miguel",
+"San Pedro",
+"Santa Clara",
+"Santa Rita Aplaya",
+"Santa Rita Karsada",
+"Santo Domingo",
+"Santo Niño",
+"Simlong",
+"Sirang Lupa",
+"Sorosoro Ibaba",
+"Sorosoro Ilaya",
+"Sorosoro Karsada",
+"Tabangao Ambulong",
+"Tabangao Aplaya",
+"Tabangao Dao",
+"Talahib Pandayan",
+"Talahib Payapa",
+"Talumpok Kanluran",
+"Talumpok Silangan",
+"Tinga Itaas",
+"Tinga Labak",
+"Tulo",
+"Wawa"
+];
+}
+else if(city==="Bauan"){
+list = [
+"Aplaya",
+"As-Is",
+"Bagong Silang",
+"Balayong",
+"Bolo",
+"Cupang",
+"Durungao",
+"Gelerang Kawayan",
+"Inicbulan",
+"Locloc",
+"Malindig",
+"Manghinao Proper",
+"Manghinao Uno",
+"Manghinao Dos",
+"Pagaspas",
+"Poblacion I",
+"Poblacion II",
+"Poblacion III",
+"Poblacion IV",
+"San Andres Proper",
+"San Andres Uno",
+"San Andres Dos",
+"San Diego",
+"San Miguel",
+"San Pascual",
+"San Pedro",
+"San Roque",
+"San Teodoro",
+"San Vicente",
+"Santo Domingo",
+"Santo Niño",
+"Sinala",
+"Sorosoro",
+"Talang",
+"Tulo",
+"Alagao",
+"Magalang-Galang",
+"Malaking Pook",
+"Pinamucan",
+"Samantalang"
+];
+}
+else if(city==="Calaca"){
+list = [
+"Baclas",
+"Bagong Tubig",
+"Balimbing",
+"Barangay 1 (Poblacion)",
+"Barangay 2 (Poblacion)",
+"Barangay 3 (Poblacion)",
+"Barangay 4 (Poblacion)",
+"Camastilisan",
+"Coral ni Lopez",
+"Dacanlao",
+"Lumbang Calzada",
+"Lumbang na Bata",
+"Lumbang na Matanda",
+"Madalunot",
+"Quilitisan",
+"Salong",
+"San Rafael",
+"Tamayo",
+"Talisay",
+"Tamis",
+"Pantay",
+"Puting Bato East",
+"Puting Bato West",
+"Quilo",
+"San Benildo",
+"San Francisco",
+"San Hilario",
+"San Juan",
+"San Lazaro",
+"San Luis",
+"San Teodoro",
+"Santa Maria",
+"Sinisian East",
+"Sinisian West",
+"Taklang Anak",
+"Tikay",
+"Tulo",
+"Tumalim",
+"Coral ni Bacal",
+"Coral ni Bulawan"
+];
+}
+else if(city==="Calatagan"){
+list = [
+"Bagong Silang",
+"Balibago",
+"Biga",
+"Bucana",
+"Carretunan",
+"Encarnacion",
+"Gulod",
+"Hukay",
+"Lucsuhin",
+"Paraiso",
+"Quilitisan",
+"Real",
+"Sambungan",
+"Santa Ana",
+"Sapangan",
+"Talibayog",
+"Talisay",
+"Tanagan",
+"Balitoc",
+"Brgy. 1 (Poblacion)",
+"Brgy. 2 (Poblacion)",
+"Brgy. 3 (Poblacion)",
+"Brgy. 4 (Poblacion)",
+"Brgy. 5 (Poblacion)",
+"Brgy. 6 (Poblacion)"
+];
+}
+else if(city==="Cuenca"){
+list = [
+"Bago",
+"Balagbag",
+"Barangay I (Poblacion)",
+"Barangay II (Poblacion)",
+"Barangay III (Poblacion)",
+"Barangay IV (Poblacion)",
+"Dita",
+"Don Juan",
+"Labac",
+"Pinagkurusan",
+"San Felipe",
+"San Jose",
+"San Nicolas",
+"Santo Niño",
+"Soro-soro",
+"Tambo",
+"Tamis",
+"Tulo",
+"Bungahan",
+"Dalipit East",
+"Dalipit West"
+];
+}
+else if(city==="Ibaan"){
+list = [
+"Bago",
+"Balanga",
+"Banaybanay",
+"Barangay I (Poblacion)",
+"Barangay II (Poblacion)",
+"Barangay III (Poblacion)",
+"Barangay IV (Poblacion)",
+"Coliat",
+"Dayapan",
+"Lapu-lapu",
+"Lucaban",
+"Malainin",
+"Munting Tubig",
+"Palindan",
+"Pangao",
+"Sabang",
+"Salaban",
+"Sampaga",
+"San Agustin",
+"San Fernando",
+"San Francisco",
+"San Jose",
+"Tulusan",
+"Tulos",
+"Tumbaga",
+"Tulosan"
+];
+}
+else if(city==="Laurel"){
+list = [
+"As-Is",
+"Balakilong",
+"Bugaan East",
+"Bugaan West",
+"Buso-buso",
+"Leviste",
+"Malabanan",
+"Niugan",
+"Poblacion",
+"San Gabriel",
+"San Gregorio",
+"San Juan",
+"San Miguel",
+"San Pedro",
+"San Salvador",
+"Santa Maria",
+"Sico",
+"Sinala",
+"Tambo",
+"Ticub",
+"Tulo"
+];
+}
+else if(city==="Lemery"){
+list = [
+"Anak-Dagat",
+"Arumahan",
+"Aya",
+"Bagong Sikat",
+"Bagong Pook",
+"Balanga",
+"Bukal",
+"Cahilan I",
+"Cahilan II",
+"District I (Poblacion)",
+"District II (Poblacion)",
+"District III (Poblacion)",
+"District IV (Poblacion)",
+"District V (Poblacion)",
+"District VI (Poblacion)",
+"District VII (Poblacion)",
+"District VIII (Poblacion)",
+"Gulod",
+"Lagundian",
+"Mahabang Dahilig",
+"Mahabang Parang",
+"Malinis",
+"Matingain I",
+"Matingain II",
+"Mayasang",
+"Niugan",
+"Palanas",
+"Payapa Ibaba",
+"Payapa Ilaya",
+"Sambal Ibaba",
+"Sambal Ilaya",
+"San Isidro Ibaba",
+"San Isidro Itaas",
+"Sinisian East",
+"Sinisian West",
+"Talaga",
+"Tubigan",
+"Wawa Ibaba",
+"Wawa Ilaya",
+"Anapog-Sibora",
+"Balanga East",
+"Balanga West",
+"Bagong Pook East",
+"Bagong Pook West",
+"Bagong Sikat East"
+];
+}
+else if(city==="Lian"){
+list = [
+"Bagong Pook",
+"Binubusan",
+"Bungahan",
+"Cumba",
+"Humayingan",
+"Kapito",
+"Lumaniag",
+"Luyahan",
+"Malaruhatan",
+"Matabungkay",
+"Poblacion",
+"Prenza",
+"Puting Kahoy",
+"San Diego",
+"San Luis",
+"San Vicente",
+"Tumalim",
+"Bagong Silang",
+"Balibago"
+];
+}
+else if(city==="Lipa City"){
+list = [
+"Adya",
+"Anilao",
+"Anilao-Labac",
+"Antipolo del Norte",
+"Antipolo del Sur",
+"Bagong Pook",
+"Balintawak",
+"Banaybanay",
+"Bolbok",
+"Bugtong na Pulo",
+"Bulacnin",
+"Bulaklakan",
+"Calamias",
+"Cumba",
+"Dagatan",
+"Duhatan",
+"Halang",
+"Inosloban",
+"Kayumanggi",
+"Latag",
+"Lodlod",
+"Lumbang",
+"Mabini",
+"Malagonlong",
+"Malitlit",
+"Marauoy",
+"Mataas na Lupa",
+"Munting Pulo",
+"Pagolingin Bata",
+"Pagolingin East",
+"Pagolingin West",
+"Pangao",
+"Pinagkawitan",
+"Pinagtongulan",
+"Plaridel",
+"Poblacion Barangay 1",
+"Poblacion Barangay 2",
+"Poblacion Barangay 3",
+"Poblacion Barangay 4",
+"Poblacion Barangay 5",
+"Poblacion Barangay 6",
+"Poblacion Barangay 7",
+"Poblacion Barangay 8",
+"Poblacion Barangay 9",
+"Poblacion Barangay 9-A",
+"Poblacion Barangay 10",
+"Poblacion Barangay 11",
+"Poblacion Barangay 12",
+"Pusil",
+"Quezon",
+"Rizal",
+"Sabang",
+"Sampaguita",
+"San Benito",
+"San Carlos",
+"San Celestino",
+"San Francisco",
+"San Guillermo",
+"San Jose",
+"San Lucas",
+"San Salvador",
+"San Sebastian",
+"Santo Niño",
+"Santo Toribio",
+"Sapac",
+"Sico",
+"Talisay",
+"Tambo",
+"Tangob",
+"Tanguay",
+"Tibig",
+"Tipacan"
+];
+}
+else if(city==="Lobo"){
+list = [
+"Adya",
+"Balatbat",
+"Balibago",
+"Banalo",
+"Biga",
+"Calo",
+"Cawit",
+"Fabrica",
+"Lagadlarin",
+"Malabrigo",
+"Malapad na Bato",
+"Mabilog na Bundok",
+"Nagtoctoc",
+"Olo-olo",
+"Pinaghawanan",
+"Poblacion",
+"Sawang",
+"Soloc",
+"Tayuman",
+"Tugtug",
+"Wawa",
+"Nagtaluntong",
+"Masaguitsit",
+"San Miguel",
+"San Nicolas",
+"San Jose"
+];
+}
+else if(city==="Mabini"){
+list = [
+"Anilao East",
+"Anilao Proper",
+"Bagalangit",
+"Bulacan",
+"Calamias",
+"Estrella",
+"Gasang",
+"Laurel",
+"Ligaya",
+"Mainaga",
+"Mainit",
+"Majuben",
+"Malimatoc I",
+"Malimatoc II",
+"Nag-Iba",
+"Pilahan",
+"Poblacion",
+"Pulang Lupa",
+"Pulong Anahao",
+"Pulong Balibaguhan",
+"Pulong Niogan",
+"Saguing",
+"Sampaguita",
+"San Francisco",
+"San Jose",
+"San Juan",
+"San Teodoro",
+"Santa Ana",
+"Santa Mesa",
+"Santo Niño",
+"Santo Tomas",
+"Solo",
+"Talaga East",
+"Talaga Proper"
+];
+}
+else if(city==="Malvar"){
+list = [
+"Bagong Pook",
+"Bilucao",
+"Bulihan",
+"Luta del Norte",
+"Luta del Sur",
+"Poblacion",
+"San Andres",
+"San Fernando",
+"San Gregorio",
+"San Isidro East",
+"San Juan",
+"San Pedro I",
+"San Pedro II",
+"San Pioquinto",
+"Santiago"
+];
+}
+else if(city==="Mataas na Kahoy"){
+list = [
+"Bayorbor",
+"Caloocan",
+"District I (Poblacion)",
+"District II (Poblacion)",
+"District III (Poblacion)",
+"District IV (Poblacion)",
+"District V (Poblacion)",
+"District VI (Poblacion)",
+"Loob",
+"Lumang Lipa",
+"Manggahan",
+"San Sebastian",
+"Santol",
+"Upa",
+"Kinalaglagan",
+"Pagolingin East"
+];
+}
+else if(city==="Nasugbu"){
+list = [
+"Aga",
+"Banilad",
+"Bilaran",
+"Bucana",
+"Bulihan",
+"Butucan",
+"Calayo",
+"Catandaan",
+"Kaylaway",
+"Kayrilaw",
+"Latag",
+"Looc",
+"Lumbangan",
+"Malapad na Bato",
+"Maugat",
+"Pantalan",
+"Papaya",
+"Putat",
+"Reparo",
+"Tumalim",
+"Utod",
+"Wawa",
+"Dayap",
+"Munting Indang",
+"Munting Pulo",
+"Talangan",
+"Tumalim East",
+"Tumalim West",
+"Banilad East",
+"Banilad West",
+"Bucana East",
+"Bucana West",
+"Looc East",
+"Looc West",
+"Lumbangan East",
+"Lumbangan West",
+"Papaya East",
+"Papaya West",
+"Reparo East",
+"Reparo West",
+"Utod East"
+];
+}
+else if(city==="Padre Garcia"){
+list = [
+"Banaybanay",
+"Bawi",
+"Maugat East",
+"Maugat West",
+"Pansol",
+"Payapa",
+"Poblacion",
+"San Felipe",
+"San Miguel",
+"San Pedro",
+"Santa Cruz",
+"Santo Niño",
+"Tamis",
+"Tangob",
+"Tiquiwan",
+"Tulos",
+"Tumbaga",
+"Tulosan"
+];
+}
+else if(city==="Rosario"){
+list = [
+"Alupay",
+"Antipolo",
+"Bagong Pook",
+"Balibago",
+"Bayawang",
+"Baybayin",
+"Bulihan",
+"Cahigam",
+"Calantas",
+"Colongan",
+"Itlugan",
+"Lumbangan",
+"Maalas-as",
+"Mabato",
+"Mabunga",
+"Macalamcam A",
+"Macalamcam B",
+"Malaya",
+"Maligaya",
+"Marilag",
+"Masaya",
+"Matamis",
+"Mavalor",
+"Mayuro",
+"Namuco",
+"Namunga",
+"Nasi",
+"Natu",
+"Palakpak",
+"Pinagsibaan",
+"Putingkahoy",
+"Quilib",
+"Salao",
+"San Carlos",
+"San Ignacio",
+"San Isidro",
+"San Jose",
+"San Roque",
+"Santa Cruz",
+"Timbugan",
+"Tiquiwan",
+"Leviste (Tubahan)",
+"Tulos",
+"Mabunga East",
+"Mabunga West",
+"Maligaya East",
+"Maligaya West",
+"Quilib East"
+];
+}
+else if(city==="San Jose"){
+list = [
+"Aguila",
+"Anus",
+"Aya",
+"Bagong Pook",
+"Balagtasin I",
+"Balagtasin II",
+"Banaybanay I",
+"Banaybanay II",
+"Bigain I",
+"Bigain II",
+"Bigain South",
+"Calansayan",
+"Dagatan",
+"Don Luis",
+"Galamay-Amo",
+"Lalayat",
+"Lapolapo I",
+"Lapolapo II",
+"Lepute",
+"Lumil",
+"Mojon-Tampoy",
+"Natunuan",
+"Palanca",
+"Pinagtung-Ulan",
+"Poblacion Barangay I",
+"Poblacion Barangay II",
+"Poblacion Barangay III",
+"Poblacion Barangay IV",
+"Sabang",
+"Salaban",
+"Santo Cristo",
+"Taysan",
+"Tugtug"
+];
+}
+else if(city==="San Juan"){
+list = [
+"Abung",
+"Balagbag",
+"Bataan",
+"Barualte",
+"Buhay na Sapa",
+"Bulsa",
+"Calicanto",
+"Calitcalit",
+"Calubcub I",
+"Calubcub II",
+"Catmon",
+"Coloconto",
+"Escribano",
+"Hugom",
+"Imelda (Tubog)",
+"Janaojanao",
+"Laiya Aplaya",
+"Laiya Ibabao",
+"Libato",
+"Lipahan",
+"Mabalanoy",
+"Maraykit",
+"Muzon",
+"Nagsaulay",
+"Palahanan I",
+"Palahanan II",
+"Palingowak",
+"Pinagbayanan",
+"Poblacion",
+"Poctol",
+"Pulangbato",
+"Putingbuhangin",
+"Quipot",
+"Sampiro",
+"Sapangan",
+"Sico I",
+"Sico II",
+"Subukin",
+"Talahiban I",
+"Talahiban II",
+"Ticalan",
+"Tipaz"
+];
+}
+else if(city==="San Luis"){
+list = [
+"Abiacao",
+"Bagong Tubig",
+"Balagtasin",
+"Balite",
+"Banoyo",
+"Boboy",
+"Bonliw",
+"Calumpang East",
+"Calumpang West",
+"Dulangan",
+"Durungao",
+"Locloc",
+"Luya",
+"Mahabang Parang",
+"Manggahan",
+"Muzon",
+"Poblacion",
+"San Antonio",
+"San Isidro",
+"San Jose",
+"San Martin",
+"Santa Monica",
+"Taliba",
+"Talon",
+"Tejero",
+"Tungal"
+];
+}
+else if(city==="San Nicolas"){
+list = [
+"Abelo",
+"Alas-as",
+"Balete",
+"Baluk-baluk",
+"Bancoro",
+"Bangin",
+"Calangay",
+"Hipit",
+"Maabud North",
+"Maabud South",
+"Munlawin",
+"Pansipit",
+"Poblacion",
+"Pulang-Bato",
+"Santo Niño",
+"Sinturisan",
+"Tagudtod",
+"Talang"
+];
+}
+else if(city==="San Pascual"){
+list = [
+"Alalum",
+"Antipolo",
+"Balimbing",
+"Banaba",
+"Bayanan",
+"Danglayan",
+"Del Pilar",
+"Gelerang Kawayan",
+"Ilat North",
+"Ilat South",
+"Kaingin",
+"Laurel",
+"Malaking Pook",
+"Mataas na Lupa",
+"Natunuan North",
+"Natunuan South",
+"Padre Castillo",
+"Palsahingin",
+"Pila",
+"Poblacion",
+"Pook ni Banal",
+"Pook ni Kapitan",
+"Resplandor",
+"Sambat",
+"San Antonio",
+"San Mariano",
+"San Mateo",
+"Santa Elena"
+];
+}
+else if(city==="Santa Teresita"){
+list = [
+"Bihis",
+"Calayaan",
+"Calumala",
+"Cawit",
+"Cutang Cawit",
+"Irukan",
+"Poblacion I",
+"Poblacion II",
+"Poblacion III",
+"Poblacion IV",
+"Sambat",
+"Sampa",
+"Sinipian",
+"Burol",
+"Maligaya",
+"San Isidro",
+"San Roque"
+];
+}
+else if(city==="Sto. Tomas City"){
+list = [
+"Barangay I (Poblacion)",
+"Barangay II (Poblacion)",
+"Barangay III (Poblacion)",
+"Barangay IV (Poblacion)",
+"San Agustin",
+"San Antonio",
+"San Bartolome",
+"San Felix",
+"San Fernando",
+"San Francisco",
+"San Isidro Norte",
+"San Isidro Sur",
+"San Joaquin",
+"San Jose",
+"San Juan",
+"San Luis",
+"San Miguel",
+"San Pablo",
+"San Pedro",
+"San Rafael",
+"San Roque",
+"San Vicente",
+"Santa Ana",
+"Santa Anastacia",
+"Santa Clara",
+"Santa Cruz",
+"Santa Elena",
+"Santa Maria",
+"Santa Teresita",
+"Santiago"
+];
+}
+else if(city==="Taal"){
+list = [
+"Apacay",
+"Balisong",
+"Bihis",
+"Bolbok",
+"Buli",
+"Butong",
+"Carasuche",
+"Cawit",
+"Caysasay",
+"Cubamba",
+"Cultihan",
+"Gahol",
+"Halang",
+"Iba",
+"Ilog",
+"Imamawo",
+"Ipil",
+"Laguile",
+"Latag",
+"Luntal",
+"Mahabang Lodlod",
+"Niogan",
+"Pansol",
+"Poblacion 1",
+"Poblacion 2",
+"Poblacion 3",
+"Poblacion 4",
+"Poblacion 5",
+"Poblacion 6",
+"Poblacion 7",
+"Poblacion 8",
+"Poblacion 9",
+"Poblacion 10",
+"Poblacion 11",
+"Poblacion 12",
+"Poblacion 13",
+"Poblacion 14",
+"Pook",
+"Seiran",
+"Tatlong Maria",
+"Tierra Alta",
+"Tulo"
+];
+}
+else if(city==="Talisay"){
+list = [
+"Aya",
+"Balas",
+"Buco",
+"Caloocan",
+"Leynes",
+"Miranda",
+"Poblacion I",
+"Poblacion II",
+"Poblacion III",
+"Poblacion IV",
+"Quiling",
+"Sampaloc",
+"San Guillermo",
+"Santa Maria",
+"Tumaway",
+"Uno",
+"Sta. Cruz",
+"Sta. Catalina",
+"Sta. Lucia",
+"Sta. Maria (another subdivision)",
+"Sta. Teresita"
+];
+}
+else if(city==="Tanauan City"){
+list = [
+"Altura Bata",
+"Altura Matanda",
+"Altura-South",
+"Ambulong",
+"Bagbag",
+"Bagumbayan",
+"Balele",
+"Banadero",
+"Banjo East",
+"Banjo Laurel (Banjo West)",
+"Bilog-bilog",
+"Boot",
+"Cale",
+"Darasa",
+"Gonzales",
+"Hidalgo",
+"Janopol",
+"Janopol Oriental",
+"Laurel",
+"Luyos",
+"Mabini",
+"Malaking Pulo",
+"Maria Paz",
+"Maugat",
+"Montaña",
+"Natatas",
+"Pagaspas",
+"Pantay Bata",
+"Pantay Matanda",
+"Poblacion Barangay 1",
+"Poblacion Barangay 2",
+"Poblacion Barangay 3",
+"Poblacion Barangay 4",
+"Poblacion Barangay 5",
+"Poblacion Barangay 6",
+"Poblacion Barangay 7",
+"Sala",
+"Sambat",
+"San Jose",
+"Santol",
+"Santor",
+"Sulpoc",
+"Suplang",
+"Talaga",
+"Tinurik",
+"Trapiche",
+"Ulango",
+"Wawa"
+];
+}
+else if(city==="Tingloy"){
+list = [
+"Corona",
+"Gamao",
+"Makawili",
+"Maligaya",
+"Maricaban",
+"Papaya",
+"Poblacion",
+"San Jose",
+"Santo Tomas",
+"Talahib",
+"Talahib Pandayan",
+"Talahib Payapa",
+"Talahib Tabunok",
+"Talahib Unggoy",
+"Talahib Walo"
+];
+}
+else if(city==="Tuy"){
+list = [
+"Acle",
+"Bayudbud",
+"Bolboc (Maligas)",
+"Burgos (Poblacion)",
+"Dalima",
+"Dao",
+"Guinhawa",
+"Lumbangan",
+"Luna (Poblacion)",
+"Luntal",
+"Magahis",
+"Malibu",
+"Mataywanac",
+"Palincaro",
+"Putol",
+"Rillo (Poblacion)",
+"Rizal (Poblacion)",
+"Sabang",
+"San Jose / San Jose (Putic)",
+"Talon",
+"Toong",
+"Tuyon‑tuyon (Obispo)"
+];
+}
+brgy.innerHTML = "<option>Select Barangay</option>";
+list.forEach(b=>{
+brgy.innerHTML += `<option>${b}</option>`;
+});
+});
+  
+function openPopup(title, content){
+document.getElementById("popup").style.display="block";
+document.getElementById("popupTitle").innerText=title;
+document.getElementById("popupContent").innerHTML=content;
+}
+function deleteRequest(index){
+let id = requests[index].id;
+
+db.collection("requests").doc(id).update({
+status: "Canceled"
+}).then(()=>{
+alert("Request canceled!");
+});
+}
+function filterRequests(status){
+currentFilter = status;
+show('request');
+}
+function filterCritical(){
+currentFilter = "Critical";
+show('request');
+}
+let currentFilter = "Active";
+function markDonated(index){
+donors[index].donated = true;
+donors[index].status = "Not Available";
+openDonors();
+updateDashboard();
+}
+console.log(db);
+
+function loadDonors() {
+    db.collection("donors").onSnapshot((snapshot) => {
+        donors = []; 
+        snapshot.forEach((doc) => {
+            donors.push({
+                id: doc.id,
+                ...doc.data()
+            });
+        });
+        displayDonors(); 
+        updateDashboard(); 
+    });
+}
+
+function deleteDonor(id) {
+    if (confirm("Are you sure you want to delete this donor?")) {
+        db.collection("donors").doc(id).delete()
+        .then(() => {
+            console.log("Deleted from database");
+        });
+    }
+}
+
+
+function loadRequests(){
+db.collection("requests").onSnapshot(snapshot=>{
+requests = [];
+snapshot.forEach(doc=>{
+requests.push({
+id: doc.id,
+...doc.data()
+});
+});
+displayRequests();
+updateDashboard();
+});
+}
+function ask(q){
+let answer = "";
+
+if(q === "who can donate"){
+answer = "O- can donate to all blood types. O+ can donate to positive types. AB+ can receive from all.";
+}
+else if(q === "how often"){
+answer = "You can donate blood every 3 months.";
+}
+else if(q === "how to register"){
+answer = "Go to Register tab, fill in your details, then click Register.";
+}
+else if(q === "how to request"){
+answer = "Go to Request tab, enter patient details, select blood type and urgency, then submit.";
+}
+else if(q === "blood types"){
+answer = "O- is universal donor. AB+ is universal receiver. Always match properly when possible.";
+}
+else if(q === "requirements"){
+answer = "Must be 16-65 years old, at least 50kg, healthy, no alcohol in last 24 hours.";
+}
+else if(q === "after care"){
+answer = "Rest, drink water, avoid heavy activities, and eat properly.";
+}
+else if(q === "urgent"){
+answer = "Use the Request tab and mark as Critical to prioritize matching donors.";
+}
+else{
+answer = "Please select a question.";
+}
+
+chatBox.innerHTML += "<br><b>You:</b> " + q +
+"<br><b>Bot:</b> " + answer + "<br>";
+}
+let step = 0;
+
+function nextQuestion(){
+let input = document.getElementById("answer").value.toLowerCase();
+
+if(step === 0){
+let age = parseInt(input);
+if(age < 16 || age > 65){
+document.getElementById("result").innerText = "Not Eligible (Age requirement not met)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "Enter your weight (kg):";
+document.getElementById("answer").type = "number";
+}
+
+else if(step === 1){
+let weight = parseInt(input);
+if(weight < 50){
+document.getElementById("result").innerText = "Not Eligible (Weight requirement not met)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "Are you healthy? (yes/no)";
+document.getElementById("answer").type = "text";
+}
+
+else if(step === 2){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Health condition)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "No alcohol in last 24 hrs? (yes/no)";
+}
+
+else if(step === 3){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Alcohol restriction)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "Have you had a tattoo in the last 1 year? (yes/no)";
+}
+
+else if(step === 4){
+if(input !== "no"){
+document.getElementById("result").innerText = "Not Eligible (Tattoo restriction)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "Well rested? (yes/no)";
+}
+
+else if(step === 5){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Rest requirement)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "No illness? (yes/no)";
+}
+
+else if(step === 6){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Illness restriction)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "Not pregnant? (yes/no)";
+}
+
+else if(step === 7){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Pregnancy restriction)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "No chronic disease? (yes/no)";
+}
+
+else if(step === 8){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Chronic disease)";
+step = 0;
+return;
+}
+document.getElementById("question").innerText = "No recent surgery? (yes/no)";
+}
+
+else if(step === 9){
+if(input !== "yes"){
+document.getElementById("result").innerText = "Not Eligible (Surgery restriction)";
+step = 0;
+return;
+}
+
+document.getElementById("result").style.color = "green";
+document.getElementById("result").innerText = "✅ Eligible to donate!";
+
+setTimeout(()=>{
+navBar.style.display="block";
+show('home');
+}, 1000);
+
+return;
+}
+
+step++;
+document.getElementById("answer").value = "";
+}
+document.getElementById("answer").addEventListener("input", function(){
+let res = document.getElementById("result");
+res.innerText = "";
+res.style.color = "black";
+});
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
